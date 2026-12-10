@@ -148,8 +148,6 @@ Rechnet zwischen `px` und `rem` um.
 - Ein-Klick-Kopieren des Ergebnisses.
 
 #### Page Speed Test
-
-#### Page Speed Test
 Misst die Ladegeschwindigkeit einer Website.
 
 - Eingabe einer URL, Test für Mobile und Desktop.

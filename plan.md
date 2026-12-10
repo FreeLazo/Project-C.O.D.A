@@ -23,8 +23,9 @@ ohne Seitenwechsel.
 - **Webflow** für Layout, Design und die Tab-Struktur (native Tabs-Komponente).
 - Die Logik der Tools läuft als **Custom Code** (JavaScript) über Embeds bzw. Seiten-Code
   in Webflow.
-- Verarbeitung **clientseitig im Browser**; einzige Ausnahme ist der Page Speed Test, der
-  eine externe API abfragt.
+- Verarbeitung **clientseitig im Browser**. Ausnahmen: der Page Speed Test, der eine
+  externe API abfragt, und der HTTP Status Checker, der URLs über einen Cloudflare Worker
+  abruft.
 - Ergebnisse mehrerer Dateien werden gesammelt als **ZIP** zum Download angeboten.
 
 ---
@@ -49,6 +50,7 @@ ohne Seitenwechsel.
 - Contrast Checker
 - Rem/px Calculator
 - Page Speed Test
+- HTTP Status Checker
 
 ---
 
@@ -155,6 +157,20 @@ Misst die Ladegeschwindigkeit einer Website.
 - Anzeige von Seitengröße, Anzahl der Requests, Screenshot und Top-5-Verbesserungsvorschlägen.
 - Reale Nutzerdaten (LCP, INP, CLS), sofern die Seite genug Traffic hat.
 - Technik: Abfrage der Google PageSpeed Insights API über ein einzelnes Webflow-Embed, ohne eigenen Server. Der API-Key ist im Frontend sichtbar und sollte deshalb auf die Domain der Seite beschränkt werden.
+
+#### HTTP Status Checker
+
+Prüft Statuscodes und Weiterleitungen einer oder mehrerer URLs.
+
+- Eingabe einer oder mehrerer URLs (Bulk-Check).
+- Anzeige von Statuscode, vollständiger Weiterleitungskette und Antwortzeit je Schritt.
+- Optional: Anzeige der Response-Header.
+- Technik: Das Frontend (JS/CSS) liegt in einem öffentlichen GitHub-Repo und wird über
+  jsDelivr per Embed in Webflow eingebunden. Die URLs ruft ein Cloudflare Worker ab, der im
+  selben Repo liegt und bei jedem Push automatisch neu deployt wird. Der Worker nimmt nur
+  Anfragen von der eigenen Domain an und hat ein Rate-Limit. Für Updates werden
+  Versions-Tags verwendet (`@v1.0.0`), damit Änderungen sofort statt erst nach dem
+  Cache-Ablauf ankommen.
 
 ---
 

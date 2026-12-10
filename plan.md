@@ -149,13 +149,14 @@ Rechnet zwischen `px` und `rem` um.
 
 #### Page Speed Test
 
+#### Page Speed Test
 Misst die Ladegeschwindigkeit einer Website.
 
 - Eingabe einer URL, Test für Mobile und Desktop.
-- Anzeige des Performance-Scores und der Core Web Vitals (LCP, INP, CLS).
-- Link zum vollständigen Bericht.
-- *Technik:* Abfrage der Google PageSpeed Insights API. Der API-Key ist im Frontend
-  sichtbar und sollte deshalb auf die Domain der Seite beschränkt werden.
+- Anzeige des Performance-Scores mit Ampelfarben, dazu Ladezeit, TTFB, FCP, LCP, TBT und CLS.
+- Anzeige von Seitengröße, Anzahl der Requests, Screenshot und Top-5-Verbesserungsvorschlägen.
+- Reale Nutzerdaten (LCP, INP, CLS), sofern die Seite genug Traffic hat.
+- Technik: Abfrage der Google PageSpeed Insights API über ein einzelnes Webflow-Embed, ohne eigenen Server. Der API-Key ist im Frontend sichtbar und sollte deshalb auf die Domain der Seite beschränkt werden.
 
 ---
 
